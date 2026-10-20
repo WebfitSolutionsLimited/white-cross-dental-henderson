@@ -16,6 +16,7 @@ export default function SiteHeader() {
     ['/about-us', 'About Us'],
     ['/dental-services', 'Dental Services'],
     ['/acc-dental-injuries', 'ACC Injuries'],
+    ['/emergency-dentist', 'Emergency'],
     ['/contact-us', 'Contact Us'],
   ];
 

@@ -6,5 +6,6 @@ export default function sitemap() {
     { url: `${base}/dental-services`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/contact-us`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/acc-dental-injuries`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/emergency-dentist`, changeFrequency: 'monthly', priority: 0.9 },
   ];
 }
