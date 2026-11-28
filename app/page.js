@@ -55,17 +55,13 @@ export default function Home() {
             </ul>
           </div>
           <div className="hero-media">
-            <div className="hero-arch">
+            <div className="hero-photo">
               <Image src="/images/hero-user.png" alt="Dentist treating a patient at White Cross Dental Henderson" fill priority sizes="(max-width: 980px) 90vw, 42vw" className="cover" />
             </div>
             <Link href="/emergency-dentist" className="float-card float-emergency">
               <span className="float-icon"><Icon name="bolt" size={20} /></span>
               <span><strong>In pain?</strong><small>Emergency appointments</small></span>
             </Link>
-            <div className="float-card float-hours">
-              <span className="float-icon"><Icon name="clock" size={20} /></span>
-              <span><strong>Mon–Fri 8–7</strong><small>Sat 8–5 · Sun 8–4</small></span>
-            </div>
           </div>
         </div>
       </section>
@@ -92,8 +88,7 @@ export default function Home() {
         <div className="container">
           <div className="section-heading split">
             <div>
-              <span className="eyebrow">What we do</span>
-              <h2>Everything your smile needs, <em>under one roof</em></h2>
+              <h2>Everything your smile needs, under one roof</h2>
             </div>
             <Link href="/dental-services" className="text-link">All dental services <Icon name="arrow" size={16} /></Link>
           </div>
@@ -118,8 +113,7 @@ export default function Home() {
             </div>
           </div>
           <div>
-            <span className="eyebrow">Why White Cross Dental</span>
-            <h2>A local practice that <em>takes its time</em> with you</h2>
+            <h2>A local practice that takes its time with you</h2>
             <p className="muted">We know a dental visit can feel daunting. Our team listens first, explains clearly and makes sure you are comfortable before anything starts.</p>
             <ul className="why-list">
               {reasons.map(([icon, t, d]) => (
@@ -136,8 +130,7 @@ export default function Home() {
       <section className="section" data-reveal>
         <div className="container price-wrap">
           <div className="price-intro">
-            <span className="eyebrow">Upfront pricing</span>
-            <h2>Clear prices, <em>before you book</em></h2>
+            <h2>Clear prices, before you book</h2>
             <p className="muted">Our most common appointments, so you know where you stand. Your dentist will give you a written estimate for any further treatment.</p>
             <a className="button" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a check-up</a>
           </div>
@@ -158,8 +151,7 @@ export default function Home() {
           <div className="container">
             <div className="section-heading split">
               <div>
-                <span className="eyebrow">Meet the team</span>
-                <h2>The people who <em>look after you</em></h2>
+                <h2>The people who look after you</h2>
               </div>
               <Link href="/about-us" className="text-link">About our practice <Icon name="arrow" size={16} /></Link>
             </div>
@@ -171,8 +163,7 @@ export default function Home() {
       <section className="section" data-reveal>
         <div className="container">
           <div className="section-heading centered">
-            <span className="eyebrow">Your first visit</span>
-            <h2>Simple from <em>start to smile</em></h2>
+            <h2>Simple from start to smile</h2>
           </div>
           <ol className="journey">
             {steps.map(([t, d], i) => (
@@ -191,8 +182,7 @@ export default function Home() {
           <div className="container">
             <div className="section-heading split">
               <div>
-                <span className="eyebrow">Our clinic</span>
-                <h2>Recently upgraded <em>treatment rooms</em></h2>
+                <h2>Recently upgraded treatment rooms</h2>
               </div>
               <Link href="/our-clinic" className="text-link">Tour the clinic <Icon name="arrow" size={16} /></Link>
             </div>
@@ -205,8 +195,7 @@ export default function Home() {
         <div className="container">
           <div className="emergency-band">
             <div>
-              <span className="eyebrow light">Dental emergency</span>
-              <h2>Toothache or broken tooth? <em>Call us first.</em></h2>
+              <h2>Toothache or broken tooth? Call us first.</h2>
               <p>Call us and we will find you the next available appointment. ACC registered for accident-related injuries.</p>
             </div>
             <div className="emergency-actions">
@@ -220,8 +209,7 @@ export default function Home() {
       <section className="section" data-reveal>
         <div className="container visit-grid">
           <div className="visit-card">
-            <span className="eyebrow">Visit us</span>
-            <h2>131 Lincoln Road, <em>Henderson</em></h2>
+            <h2>131 Lincoln Road, Henderson</h2>
             <p className="muted">Right behind McDonald&apos;s and next to Westcare Whitecross Accident &amp; Medical. Easy to reach from Te Atatu, New Lynn, Glen Eden, Massey and across West Auckland.</p>
             <HoursList />
             <div className="visit-links">
