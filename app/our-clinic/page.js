@@ -2,7 +2,7 @@ import { pageMeta } from '@/lib/seo';
 import PageHero from '@/components/PageHero';
 import BookingBar from '@/components/BookingBar';
 import ClinicGallery from '@/components/ClinicGallery';
-import { BOOKING_URL, PHONE_HREF, PHONE_LABEL } from '@/lib/site';
+import { BOOKING_URL, PHONE_HREF, PHONE_LABEL, CLINIC_PHOTOS, SHOW_PLACEHOLDERS } from '@/lib/site';
 
 export const metadata = pageMeta({
   title: 'Our Dental Clinic in Henderson',
@@ -42,6 +42,7 @@ export default function OurClinicPage() {
         </div>
       </section>
 
+      {(CLINIC_PHOTOS.length > 0 || SHOW_PLACEHOLDERS) && (
       <section className="section soft">
         <div className="container">
           <div className="section-heading">
@@ -51,6 +52,7 @@ export default function OurClinicPage() {
           <ClinicGallery />
         </div>
       </section>
+      )}
 
       <BookingBar title="Come and see us on Lincoln Road." />
     </>
