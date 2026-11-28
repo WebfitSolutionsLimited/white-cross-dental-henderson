@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import PageHero from '@/components/PageHero';
 import BookingBar from '@/components/BookingBar';
+import HoursList from '@/components/HoursList';
 
 const BOOKING_URL = 'https://apac.dentalhub.online/soe/new/%20?pid=NZWCH01';
 
@@ -44,7 +45,10 @@ const faqSchema = {
 export default function EmergencyDentistPage() {
   return (
     <>
-      <PageHero title="Emergency Dentist" eyebrow="Henderson, open 7 days" />
+      <PageHero title="Emergency Dentist" eyebrow="Henderson, open 7 days" intro="Toothache, a broken or knocked-out tooth, or a dental injury? Call us and we will find the next available appointment.">
+        <a className="button button-lg" href="tel:+6498372915">Call (09) 837-2915</a>
+        <a className="button button-outline button-lg" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book Online 24/7</a>
+      </PageHero>
 
       <section className="section">
         <div className="container about-grid">
@@ -69,7 +73,7 @@ export default function EmergencyDentistPage() {
           <div className="finance-panel">
             <span className="eyebrow">Common dental emergencies</span>
             <h2>When to contact us</h2>
-            <ul>
+            <ul className="check-list">
               <li>Severe or ongoing toothache</li>
               <li>A broken, chipped or cracked tooth</li>
               <li>A knocked-out or loosened tooth</li>
@@ -77,17 +81,12 @@ export default function EmergencyDentistPage() {
               <li>Swelling or pain in your gums or jaw</li>
               <li>A dental injury from sport, a fall or an accident</li>
             </ul>
-            <p>If you have severe facial swelling or difficulty breathing or swallowing, call 111 or go to your nearest emergency department.</p>
+            <p className="alert-note">If you have severe facial swelling or difficulty breathing or swallowing, call 111 or go to your nearest emergency department.</p>
           </div>
           <div className="hours-panel">
             <span className="eyebrow">Opening hours</span>
             <h2>Open seven days</h2>
-            <div className="hours-list">
-              <div><span>Monday to Friday</span><strong>8 am – 7 pm</strong></div>
-              <div><span>Saturday</span><strong>8 am – 5 pm</strong></div>
-              <div><span>Sunday</span><strong>8 am – 4 pm</strong></div>
-              <div><span>Public Holidays</span><strong>Open, times may vary</strong></div>
-            </div>
+            <HoursList />
             <a className="button" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book Online 24/7</a>
           </div>
         </div>
@@ -109,12 +108,14 @@ export default function EmergencyDentistPage() {
             <span className="eyebrow">Questions</span>
             <h2>Emergency dental FAQs</h2>
           </div>
-          {faqs.map((f) => (
-            <div key={f.q}>
-              <h3>{f.q}</h3>
-              <p>{f.a}</p>
-            </div>
-          ))}
+          <div className="faq-list">
+            {faqs.map((f) => (
+              <details className="faq" key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -52,7 +52,7 @@ const faqSchema = {
 export default function AccDentalInjuriesPage() {
   return (
     <>
-      <PageHero title="ACC Dental Injuries" eyebrow="ACC registered dentist in Henderson" />
+      <PageHero title="ACC Dental Injuries" eyebrow="ACC registered dentist in Henderson" intro="Treatment for accident-related dental injuries, seven days a week. Under 18s free." />
 
       <section className="section">
         <div className="container about-grid">
@@ -78,7 +78,7 @@ export default function AccDentalInjuriesPage() {
             <span className="eyebrow">Costs</span>
             <h2>What ACC dental treatment costs</h2>
           </div>
-          <ul>
+          <ul className="check-list">
             <li><strong>Patients over 18:</strong> an ACC surcharge of $75 (GST inclusive) applies.</li>
             <li><strong>Patients 18 and under:</strong> free.</li>
             <li>ACC pays a set amount towards treatment. Some treatments, such as root canals, crowns and bridges, need ACC&apos;s approval before they start. We will talk you through this and any extra cost before treatment.</li>
@@ -93,7 +93,7 @@ export default function AccDentalInjuriesPage() {
             <span className="eyebrow">How it works</span>
             <h2>Making an ACC dental claim</h2>
           </div>
-          <ol>
+          <ol className="steps">
             <li>Book online or call us, and tell us your visit is for an accident or injury.</li>
             <li>Our dentist examines the injury and explains your treatment options.</li>
             <li>If your injury meets ACC&apos;s cover criteria, we help you complete the ACC claim forms.</li>
@@ -109,12 +109,14 @@ export default function AccDentalInjuriesPage() {
             <span className="eyebrow">Questions</span>
             <h2>ACC dental FAQs</h2>
           </div>
-          {faqs.map((f) => (
-            <div key={f.q}>
-              <h3>{f.q}</h3>
-              <p>{f.a}</p>
-            </div>
-          ))}
+          <div className="faq-list">
+            {faqs.map((f) => (
+              <details className="faq" key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

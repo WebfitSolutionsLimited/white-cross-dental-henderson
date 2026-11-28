@@ -1,5 +1,7 @@
 import { pageMeta } from '@/lib/seo';
 import PageHero from '@/components/PageHero';
+import HoursList from '@/components/HoursList';
+import { DIRECTIONS_URL } from '@/lib/site';
 import ContactForm from '@/components/ContactForm';
 import FacebookIcon from '@/components/FacebookIcon';
 import MinorBookingNotice from '@/components/MinorBookingNotice';
@@ -13,23 +15,19 @@ export const metadata = pageMeta({
 export default function ContactPage() {
   return (
     <>
-      <PageHero title="Contact Us" eyebrow="We are here seven days a week" />
+      <PageHero title="Contact Us" eyebrow="We are here seven days a week" intro="131 Lincoln Road, Henderson. Call, email or book online any time." />
       <section className="section">
         <div className="container contact-grid">
           <div className="contact-info">
             <span className="eyebrow">Contact us</span>
             <h2>Visit or contact our Henderson clinic</h2>
             <h3>Opening Hours</h3>
-            <div className="hours-list compact">
-              <div><span>Monday to Friday</span><strong>8 am – 7 pm</strong></div>
-              <div><span>Saturday</span><strong>8 am – 5 pm</strong></div>
-              <div><span>Sunday</span><strong>8 am – 4 pm</strong></div>
-              <div><span>Public Holidays</span><strong>Open, times may vary</strong></div>
-            </div>
+            <HoursList compact />
 
             <div className="contact-stack">
               <a href="tel:+6498372915"><span>Phone</span><strong>09 837 2915</strong></a>
               <a href="mailto:reception@dentisthenderson.co.nz"><span>Email</span><strong>reception@dentisthenderson.co.nz</strong></a>
+              <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer"><span>Directions</span><strong>131 Lincoln Road, Henderson →</strong></a>
               <a href="https://www.facebook.com/p/White-Cross-Dental-Henderson-100064025121894/" target="_blank" rel="noopener noreferrer" className="contact-facebook" aria-label="White Cross Dental Henderson on Facebook"><span>Social</span><FacebookIcon className="contact-facebook-icon" /></a>
             </div>
 

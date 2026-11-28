@@ -1,9 +1,11 @@
-export default function PageHero({ title, eyebrow }) {
+export default function PageHero({ title, eyebrow, intro, children }) {
   return (
     <section className="page-hero">
-      <div className="container">
-        {eyebrow && <div className="eyebrow light">{eyebrow}</div>}
+      <div className="container page-hero-inner">
+        {eyebrow && <div className="eyebrow">{eyebrow}</div>}
         <h1>{title}</h1>
+        {intro && <p className="page-hero-intro">{intro}</p>}
+        {children && <div className="page-hero-actions">{children}</div>}
       </div>
     </section>
   );

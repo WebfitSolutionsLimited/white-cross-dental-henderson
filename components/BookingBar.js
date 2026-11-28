@@ -1,6 +1,5 @@
 import MinorBookingNotice from './MinorBookingNotice';
-
-const BOOKING_URL = 'https://apac.dentalhub.online/soe/new/%20?pid=NZWCH01';
+import { BOOKING_URL, PHONE_HREF, PHONE_LABEL } from '@/lib/site';
 
 export default function BookingBar({ title = 'Need a dental appointment?' }) {
   return (
@@ -13,7 +12,7 @@ export default function BookingBar({ title = 'Need a dental appointment?' }) {
         <div className="booking-action-wrap">
           <div className="booking-actions">
             <a className="button button-white" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book Online 24/7</a>
-            <a className="phone-cta" href="tel:+6498372915">(09) 837-2915</a>
+            <a className="phone-cta" href={PHONE_HREF}>Call {PHONE_LABEL}</a>
           </div>
           <MinorBookingNotice light />
         </div>

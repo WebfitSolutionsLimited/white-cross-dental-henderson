@@ -12,6 +12,7 @@ export const metadata = pageMeta({
 const services = [
   {
     title: 'Consultation & Examination',
+    slug: 'consultation-examination',
     image: '/images/consultation-user.png',
     content: <>
       <p>A consultation is a great place to start if you require information regarding a specific problem or interest. Our dentists will listen to any issues you may have and provide advice regarding any appropriate treatment required.</p>
@@ -31,6 +32,7 @@ const services = [
   },
   {
     title: 'Cosmetic',
+    slug: 'cosmetic',
     image: '/images/cosmetic-user.png',
     content: <>
       <p>We provide services for a full range of cosmetic dentistry from tooth whitening to veneers, dentures and crowns.</p>
@@ -39,6 +41,7 @@ const services = [
   },
   {
     title: 'Surgical',
+    slug: 'surgical',
     image: '/images/surgical-user.png',
     content: <>
       <p>Often a tooth may need to be extracted if it is heavily decayed or broken and we have the ability to cater for any extraction safely and gently. We can cater for everything from loose teeth to impacted wisdom teeth and can organise sedation where required.</p>
@@ -47,6 +50,7 @@ const services = [
   },
   {
     title: 'Endodontic Root Therapy',
+    slug: 'endodontic-root-therapy',
     image: '/images/root-canal-user.png',
     content: <>
       <p>The term endodontic refers to the dental specialty concerned with the inside of the tooth, the treatment of the nerve or pulp of the tooth. If the decay within the tooth has reached the nerve, root canal treatment may be required to save the tooth and avoid extraction.</p>
@@ -55,6 +59,7 @@ const services = [
   },
   {
     title: 'Restorative',
+    slug: 'restorative',
     image: '/images/restorative-user.png',
     content: <>
       <p>Restorative dentistry involves the restoration of teeth with either fillings or crowns, to rebuild broken or worn down teeth or repair teeth affected by decay. Fillings detected at an early stage can significantly reduce cost and ultimately avoid the need for root canal treatment.</p>
@@ -63,6 +68,7 @@ const services = [
   },
   {
     title: 'Emergencies & ACC',
+    slug: 'emergencies-acc',
     image: '/images/acc-user.png',
     content: <>
       <p>We are an ACC registered clinic and provide on-site services for all accident related dental treatment. We are also located next to the Westcare Whitecross Accident and Medical if you require medical treatment alongside your dental care.</p>
@@ -73,6 +79,7 @@ const services = [
   },
   {
     title: 'Dentures',
+    slug: 'dentures',
     image: '/images/dentures-user.png',
     content: <>
       <p>Dentures are removable dental appliances designed to replace missing teeth and restore the functionality and aesthetics of a person’s smile.</p>
@@ -82,6 +89,7 @@ const services = [
   },
   {
     title: 'General',
+    slug: 'general',
     image: '/images/general-user.png',
     content: <>
       <h4>We provide services for all aspects of general dentistry</h4>
@@ -99,6 +107,7 @@ const services = [
   },
   {
     title: 'Special Services & Interests',
+    slug: 'special-services-interests',
     image: '/images/special-user.png',
     content: <>
       <p><strong>Intravenous Sedation:</strong> We offer intravenous (I.V) sedation for nervous patients. I.V sedation may also be required for difficult surgical wisdom teeth removal where necessary.</p>
@@ -116,16 +125,19 @@ const services = [
 export default function DentalServicesPage() {
   return (
     <>
-      <PageHero title="Dental Services" eyebrow="Comprehensive dental care" />
+      <PageHero title="Dental Services" eyebrow="Comprehensive dental care" intro="Check-ups, emergencies, ACC injuries, root canals, dentures and more, seven days a week in Henderson." />
       <section className="section services-intro">
         <div className="container narrow">
+          <nav className="chip-nav" aria-label="Jump to a service">
+            {services.map((s) => <a key={s.slug} href={`#${s.slug}`}>{s.title}</a>)}
+          </nav>
           <p className="lead">White Cross Dental Henderson offers a comprehensive range of dental services at affordable prices. We are committed to giving our patients reliable and high quality treatment without compromising quality and value for money. We endeavour to provide our patients with the best possible experience and while we can’t absolutely promise no pain we can guarantee solutions that will minimize any discomfort. Our highly experienced team of dentists, nurses and management helps to optimize your experience at our clinic.</p>
         </div>
       </section>
       <section className="section compact-top">
         <div className="container services-list">
           {services.map((service, index) => (
-            <article className={`service-detail ${index % 2 ? 'reverse' : ''}`} key={service.title}>
+            <article id={service.slug} className={`service-detail ${index % 2 ? 'reverse' : ''}`} key={service.title}>
               <div className="service-detail-content">
                 <span className="service-index">{String(index + 1).padStart(2, '0')}</span>
                 <h2>{service.title}</h2>

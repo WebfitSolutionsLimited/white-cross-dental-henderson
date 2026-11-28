@@ -45,7 +45,7 @@ export default function Analytics() {
       const href = a.getAttribute('href');
       const event = classify(href);
       if (!event) return;
-      const area = a.closest('header, footer, .topbar, .booking-bar, .hero, form');
+      const area = a.closest('header, footer, .topbar, .booking-bar, .hero, .mobile-actions, form');
       push(event, {
         link_url: href,
         link_text: (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 100),

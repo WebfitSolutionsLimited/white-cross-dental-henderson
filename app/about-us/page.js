@@ -2,6 +2,8 @@ import { pageMeta } from '@/lib/seo';
 import Image from 'next/image';
 import PageHero from '@/components/PageHero';
 import BookingBar from '@/components/BookingBar';
+import TeamGrid from '@/components/TeamGrid';
+import { TEAM, SHOW_PLACEHOLDERS } from '@/lib/site';
 
 export const metadata = pageMeta({
   title: 'About Our Henderson Dental Clinic',
@@ -12,7 +14,7 @@ export const metadata = pageMeta({
 export default function AboutPage() {
   return (
     <>
-      <PageHero title="About Us" eyebrow="White Cross Dental Henderson" />
+      <PageHero title="About Us" eyebrow="White Cross Dental Henderson" intro="A seven-day general, emergency and ACC dental clinic on Lincoln Road, Henderson." />
       <section className="section">
         <div className="container about-grid">
           <div>
@@ -30,6 +32,33 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <section className="section soft">
+        <div className="container">
+          <div className="section-heading">
+            <span className="eyebrow">Our approach</span>
+            <h2>How we care for patients</h2>
+          </div>
+          <div className="features-grid">
+            <article className="feature-tile"><h3>Clear options</h3><p>We explain your treatment choices and give a cost estimate you can take away before treatment starts.</p></article>
+            <article className="feature-tile"><h3>Gentle treatment</h3><p>We use techniques that minimise discomfort, with IV sedation available for nervous patients.</p></article>
+            <article className="feature-tile"><h3>Here seven days</h3><p>Weekday evening and weekend appointments, plus urgent care for dental emergencies.</p></article>
+            <article className="feature-tile"><h3>ACC and WINZ</h3><p>ACC registered for dental injuries, and we provide Work and Income quotes for eligible patients.</p></article>
+          </div>
+        </div>
+      </section>
+
+      {(TEAM.length > 0 || SHOW_PLACEHOLDERS) && (
+        <section className="section" id="team">
+          <div className="container">
+            <div className="section-heading">
+              <span className="eyebrow">Our team</span>
+              <h2>Meet the people who look after you</h2>
+            </div>
+            <TeamGrid />
+          </div>
+        </section>
+      )}
+
       <BookingBar />
     </>
   );
