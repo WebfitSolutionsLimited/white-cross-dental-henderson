@@ -519,3 +519,13 @@ h1 em{color:var(--brand)}
 .placeholder{border-color:#b7cfdd;background:repeating-linear-gradient(45deg,#f2f7fa,#f2f7fa 12px,#eaf2f7 12px,#eaf2f7 24px)}
 .placeholder span{color:#7f9bb0}
 .gallery-item{background:#eaf2f7}
+
+/* Service cards with photos */
+.svc-card{padding:0}
+.svc-image{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--warm)}
+.svc-image .cover{transition:transform .6s var(--ease)}
+.svc-card:hover .svc-image .cover{transform:scale(1.05)}
+.svc-body{position:relative;display:flex;flex-direction:column;flex:1;padding:36px 24px 24px}
+.svc-body .svc-icon{position:absolute;top:-26px;left:24px;width:52px;height:52px;margin:0;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.svc-card:hover .svc-body .svc-icon{background:var(--brand);border-color:var(--brand);color:#fff}
+.svc-body h3{margin-top:4px}

@@ -95,10 +95,15 @@ export default function Home() {
           <div className="svc-grid">
             {SERVICES.map((s) => (
               <Link href={`/dental-services#${s.slug}`} className="svc-card" key={s.slug}>
-                <span className="svc-icon"><Icon name={s.icon} size={26} /></span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <span className="svc-more">Learn more <Icon name="arrow" size={16} /></span>
+                <div className="svc-image">
+                  <Image src={s.image} alt={`${s.title} at White Cross Dental Henderson`} fill sizes="(max-width:680px) 100vw, (max-width:1180px) 50vw, 25vw" className="cover" />
+                </div>
+                <div className="svc-body">
+                  <span className="svc-icon"><Icon name={s.icon} size={24} /></span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <span className="svc-more">Learn more <Icon name="arrow" size={16} /></span>
+                </div>
               </Link>
             ))}
           </div>
