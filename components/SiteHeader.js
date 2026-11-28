@@ -8,12 +8,12 @@ import { BOOKING_URL, PHONE_HREF, PHONE_LABEL } from '@/lib/site';
 
 const links = [
   ['/', 'Home'],
-  ['/about-us', 'About Us'],
-  ['/dental-services', 'Dental Services'],
+  ['/dental-services', 'Services'],
+  ['/about-us', 'About'],
   ['/our-clinic', 'Our Clinic'],
   ['/acc-dental-injuries', 'ACC Injuries'],
+  ['/contact-us', 'Contact'],
   ['/emergency-dentist', 'Emergency'],
-  ['/contact-us', 'Contact Us'],
 ];
 
 export default function SiteHeader() {
@@ -65,10 +65,9 @@ export default function SiteHeader() {
 
           <div className="nav-actions">
             <a className="nav-phone" href={PHONE_HREF}>
-              <span>Call us</span>
               <strong>{PHONE_LABEL}</strong>
             </a>
-            <a className="button" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book Appointment</a>
+            <a className="button" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book online</a>
           </div>
 
           <button

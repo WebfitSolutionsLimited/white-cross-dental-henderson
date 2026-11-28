@@ -4,10 +4,13 @@ import SiteFooter from '@/components/SiteFooter';
 import ScrollTop from '@/components/ScrollTop';
 import Analytics from '@/components/Analytics';
 import MobileActionBar from '@/components/MobileActionBar';
+import Reveal from '@/components/Reveal';
 import localFont from 'next/font/local';
 
 // Plus Jakarta Sans (SIL OFL 1.1), self-hosted so builds never depend on Google Fonts.
 const font = localFont({ src: './fonts/PlusJakartaSans-latin.woff2', weight: '200 800', display: 'swap', variable: '--font-sans' });
+// Fraunces (SIL OFL 1.1) for display headings.
+const display = localFont({ src: './fonts/Fraunces-latin.woff2', weight: '100 900', display: 'swap', variable: '--font-display' });
 import { pageMeta, SITE_URL } from '@/lib/seo';
 
 const home = pageMeta({
@@ -87,7 +90,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en-NZ" className={font.variable}>
+    <html lang="en-NZ" className={`${font.variable} ${display.variable}`}>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         <SiteHeader />
@@ -95,6 +98,7 @@ export default function RootLayout({ children }) {
         <SiteFooter />
         <ScrollTop />
         <MobileActionBar />
+        <Reveal />
         <Analytics />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       </body>

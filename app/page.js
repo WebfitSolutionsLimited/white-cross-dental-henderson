@@ -2,21 +2,34 @@ import { pageMeta } from '@/lib/seo';
 import Image from 'next/image';
 import Link from 'next/link';
 import BookingBar from '@/components/BookingBar';
-import MinorBookingNotice from '@/components/MinorBookingNotice';
 import HoursList from '@/components/HoursList';
 import TeamGrid from '@/components/TeamGrid';
 import ClinicGallery from '@/components/ClinicGallery';
-import { BOOKING_URL, PHONE_HREF, PHONE_LABEL, EMAIL, MAP_EMBED, DIRECTIONS_URL, SERVICES, TEAM, CLINIC_PHOTOS, SHOW_PLACEHOLDERS } from '@/lib/site';
+import Icon from '@/components/Icon';
+import { BOOKING_URL, PHONE_HREF, PHONE_LABEL, EMAIL, MAP_EMBED, DIRECTIONS_URL, SERVICES, PRICES, TEAM, CLINIC_PHOTOS, SHOW_PLACEHOLDERS } from '@/lib/site';
 
 export const metadata = {
   alternates: pageMeta({ path: '/' }).alternates
 };
 
-const trust = [
-  ['Open 7 days', 'Weekday evenings and weekend appointments'],
-  ['ACC registered', 'On-site treatment for accident-related dental injuries'],
-  ['Emergency care', 'Call or book online for the next available appointment'],
-  ['WINZ quotes', 'We work with Work and Income for eligible patients'],
+const tasks = [
+  { icon: 'calendar', title: 'Book a check-up', text: 'Check-up with 2 x-rays, $80', href: BOOKING_URL, ext: true },
+  { icon: 'bolt', title: 'Dental emergency', text: 'Pain, swelling or a broken tooth', href: '/emergency-dentist', tone: 'alert' },
+  { icon: 'shield', title: 'ACC injury', text: 'Under 18s free, adults $75', href: '/acc-dental-injuries' },
+  { icon: 'pin', title: 'Find us', text: '131 Lincoln Road, Henderson', href: DIRECTIONS_URL, ext: true },
+];
+
+const reasons = [
+  ['clock', 'Open seven days', 'Weekday evenings until 7 pm, plus Saturday and Sunday appointments.'],
+  ['heart', 'Gentle by design', 'Techniques that minimise discomfort, and IV sedation for nervous patients.'],
+  ['card', 'No surprises on cost', 'A clear treatment plan and written estimate before we start.'],
+  ['shield', 'ACC and WINZ', 'ACC registered for dental injuries, and Work and Income quotes available.'],
+];
+
+const steps = [
+  ['Book online or call', 'Choose a time online, any time of day, or call our reception team.'],
+  ['Check-up and clear plan', 'Your dentist examines, takes x-rays if needed and explains every option.'],
+  ['Treatment that fits', 'You decide what happens next, with costs agreed before treatment starts.'],
 ];
 
 export default function Home() {
@@ -28,158 +41,200 @@ export default function Home() {
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <span className="eyebrow">Dentist in Henderson, West Auckland</span>
-            <h1>Professional dental care for you and your family</h1>
-            <p>Your local dental practice on Lincoln Road, providing friendly, personalised care for patients across West Auckland, seven days a week.</p>
+            <span className="pill"><span className="dot" aria-hidden="true" />Open 7 days on Lincoln Road, Henderson</span>
+            <h1>Dental care for you <em>and your whole family</em></h1>
+            <p className="hero-lead">Friendly, personalised dentistry for West Auckland, from routine check-ups to dental emergencies and ACC injuries.</p>
             <div className="hero-actions">
-              <a className="button button-lg" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book Appointment</a>
-              <a className="button button-outline button-lg" href={PHONE_HREF}>Call {PHONE_LABEL}</a>
+              <a className="button button-lg" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book appointment <Icon name="arrow" size={18} /></a>
+              <a className="button button-ghost button-lg" href={PHONE_HREF}><Icon name="phone" size={18} /> {PHONE_LABEL}</a>
             </div>
-            <Link href="/emergency-dentist" className="hero-emergency">
-              <span className="pulse" aria-hidden="true" />
-              <span><strong>Dental emergency?</strong> Toothache, broken or knocked-out tooth. See how we can help →</span>
-            </Link>
-            <MinorBookingNotice />
+            <ul className="hero-facts">
+              <li><Icon name="check" size={18} />Book online 24/7</li>
+              <li><Icon name="check" size={18} />ACC registered</li>
+              <li><Icon name="check" size={18} />WINZ quotes</li>
+            </ul>
           </div>
           <div className="hero-media">
-            <div className="hero-image-wrap">
-              <Image src="/images/hero-user.png" alt="Dental treatment at White Cross Dental Henderson" fill priority sizes="(max-width: 980px) 100vw, 45vw" className="cover" />
+            <div className="hero-arch">
+              <Image src="/images/hero-user.png" alt="Dentist treating a patient at White Cross Dental Henderson" fill priority sizes="(max-width: 980px) 90vw, 42vw" className="cover" />
             </div>
-            <div className="hero-card">
-              <span className="eyebrow">Opening hours</span>
-              <HoursList compact />
+            <Link href="/emergency-dentist" className="float-card float-emergency">
+              <span className="float-icon"><Icon name="bolt" size={20} /></span>
+              <span><strong>In pain?</strong><small>Emergency appointments</small></span>
+            </Link>
+            <div className="float-card float-hours">
+              <span className="float-icon"><Icon name="clock" size={20} /></span>
+              <span><strong>Mon–Fri 8–7</strong><small>Sat 8–5 · Sun 8–4</small></span>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="trust-strip" aria-label="Why patients choose us">
-        <div className="container trust-grid">
-          {trust.map(([t, d]) => (
-            <div className="trust-item" key={t}>
-              <span className="trust-icon" aria-hidden="true">✓</span>
-              <div><strong>{t}</strong><span>{d}</span></div>
-            </div>
-          ))}
+      <section className="tasks" aria-label="Quick links">
+        <div className="container tasks-grid">
+          {tasks.map((t) => {
+            const inner = (
+              <>
+                <span className="task-icon"><Icon name={t.icon} /></span>
+                <span className="task-text"><strong>{t.title}</strong><small>{t.text}</small></span>
+                <Icon name="arrow" size={18} className="task-arrow" />
+              </>
+            );
+            const cls = `task-card${t.tone ? ` task-${t.tone}` : ''}`;
+            return t.ext
+              ? <a key={t.title} className={cls} href={t.href} target="_blank" rel="noopener noreferrer">{inner}</a>
+              : <Link key={t.title} className={cls} href={t.href}>{inner}</Link>;
+          })}
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" data-reveal>
         <div className="container">
           <div className="section-heading split">
             <div>
-              <span className="eyebrow">Our services</span>
-              <h2>Complete dental care under one roof</h2>
+              <span className="eyebrow">What we do</span>
+              <h2>Everything your smile needs, <em>under one roof</em></h2>
             </div>
-            <p>From routine check-ups to emergencies, root canals and dentures, our team explains your options clearly before any treatment starts.</p>
+            <Link href="/dental-services" className="text-link">All dental services <Icon name="arrow" size={16} /></Link>
           </div>
-          <div className="services-grid">
+          <div className="svc-grid">
             {SERVICES.map((s) => (
-              <Link href={`/dental-services#${s.slug}`} className="service-tile" key={s.slug}>
-                <div className="service-tile-image">
-                  <Image src={s.image} alt="" fill sizes="(max-width:680px) 100vw, (max-width:980px) 50vw, 25vw" className="cover" />
-                </div>
-                <div className="service-tile-body">
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                  <span className="arrow-link">Learn more →</span>
-                </div>
+              <Link href={`/dental-services#${s.slug}`} className="svc-card" key={s.slug}>
+                <span className="svc-icon"><Icon name={s.icon} size={26} /></span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+                <span className="svc-more">Learn more <Icon name="arrow" size={16} /></span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section soft">
-        <div className="container feature-pair">
-          <article className="feature-card feature-emergency">
-            <span className="eyebrow">Emergency dentist</span>
-            <h2>In pain? Call us first.</h2>
-            <p>Toothache, a broken or knocked-out tooth, a lost filling or swelling. Call and we will find the next available appointment.</p>
-            <div className="inline-actions">
-              <a className="button" href={PHONE_HREF}>Call {PHONE_LABEL}</a>
-              <Link className="text-link" href="/emergency-dentist">Emergency information →</Link>
+      <section className="section warm" data-reveal>
+        <div className="container why-grid">
+          <div className="why-media">
+            <div className="why-image">
+              <Image src="/images/about-user.png" alt="Dental team caring for a patient at White Cross Dental Henderson" fill sizes="(max-width:980px) 100vw, 46vw" className="cover" />
             </div>
-          </article>
-          <article className="feature-card">
-            <span className="eyebrow">ACC dental injuries</span>
-            <h2>Hurt your teeth in an accident?</h2>
-            <p>We are an ACC registered clinic, next to Westcare Whitecross Accident and Medical. Patients 18 and under are free; a $75 surcharge applies for adults.</p>
-            <div className="inline-actions">
-              <a className="button" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book ACC visit</a>
-              <Link className="text-link" href="/acc-dental-injuries">How ACC works →</Link>
-            </div>
-          </article>
+          </div>
+          <div>
+            <span className="eyebrow">Why White Cross Dental</span>
+            <h2>A local practice that <em>takes its time</em> with you</h2>
+            <p className="muted">We know a dental visit can feel daunting. Our team listens first, explains clearly and makes sure you are comfortable before anything starts.</p>
+            <ul className="why-list">
+              {reasons.map(([icon, t, d]) => (
+                <li key={t}>
+                  <span className="why-icon"><Icon name={icon} size={22} /></span>
+                  <div><strong>{t}</strong><span>{d}</span></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" data-reveal>
+        <div className="container price-wrap">
+          <div className="price-intro">
+            <span className="eyebrow">Upfront pricing</span>
+            <h2>Clear prices, <em>before you book</em></h2>
+            <p className="muted">Our most common appointments, so you know where you stand. Your dentist will give you a written estimate for any further treatment.</p>
+            <a className="button" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a check-up</a>
+          </div>
+          <div className="price-card">
+            {PRICES.map(([name, note, price]) => (
+              <div className="price-row" key={name + note}>
+                <div><strong>{name}</strong><span>{note}</span></div>
+                <b>{price}</b>
+              </div>
+            ))}
+            <p className="price-note">Prices may vary with individual needs. Finance options may be available; ask our reception team.</p>
+          </div>
         </div>
       </section>
 
       {showTeam && (
-        <section className="section">
+        <section className="section warm" data-reveal>
           <div className="container">
             <div className="section-heading split">
               <div>
                 <span className="eyebrow">Meet the team</span>
-                <h2>Friendly, experienced dental professionals</h2>
+                <h2>The people who <em>look after you</em></h2>
               </div>
-              <Link href="/about-us" className="text-link">About our practice →</Link>
+              <Link href="/about-us" className="text-link">About our practice <Icon name="arrow" size={16} /></Link>
             </div>
             <TeamGrid limit={4} />
           </div>
         </section>
       )}
 
+      <section className="section" data-reveal>
+        <div className="container">
+          <div className="section-heading centered">
+            <span className="eyebrow">Your first visit</span>
+            <h2>Simple from <em>start to smile</em></h2>
+          </div>
+          <ol className="journey">
+            {steps.map(([t, d], i) => (
+              <li key={t}>
+                <span className="journey-num">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {showClinic && (
-        <section className="section soft">
+        <section className="section warm" data-reveal>
           <div className="container">
             <div className="section-heading split">
               <div>
                 <span className="eyebrow">Our clinic</span>
-                <h2>Recently upgraded treatment rooms</h2>
+                <h2>Recently upgraded <em>treatment rooms</em></h2>
               </div>
-              <Link href="/our-clinic" className="text-link">Tour the clinic →</Link>
+              <Link href="/our-clinic" className="text-link">Tour the clinic <Icon name="arrow" size={16} /></Link>
             </div>
             <ClinicGallery limit={3} />
           </div>
         </section>
       )}
 
-      <section className="section">
+      <section className="section compact-top" data-reveal>
+        <div className="container">
+          <div className="emergency-band">
+            <div>
+              <span className="eyebrow light">Dental emergency</span>
+              <h2>Toothache or broken tooth? <em>Call us first.</em></h2>
+              <p>Call us and we will find you the next available appointment. ACC registered for accident-related injuries.</p>
+            </div>
+            <div className="emergency-actions">
+              <a className="button button-white button-lg" href={PHONE_HREF}><Icon name="phone" size={18} /> {PHONE_LABEL}</a>
+              <Link className="link-light" href="/emergency-dentist">Emergency information <Icon name="arrow" size={16} /></Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" data-reveal>
         <div className="container visit-grid">
           <div className="visit-card">
             <span className="eyebrow">Visit us</span>
-            <h2>131 Lincoln Road, Henderson</h2>
-            <p>Right behind McDonald&apos;s, with easy access from Te Atatu, New Lynn, Glen Eden, Massey and across West Auckland.</p>
+            <h2>131 Lincoln Road, <em>Henderson</em></h2>
+            <p className="muted">Right behind McDonald&apos;s and next to Westcare Whitecross Accident &amp; Medical. Easy to reach from Te Atatu, New Lynn, Glen Eden, Massey and across West Auckland.</p>
             <HoursList />
-            <div className="contact-links">
-              <a href={PHONE_HREF}>{PHONE_LABEL}</a>
-              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Get directions →</a>
+            <div className="visit-links">
+              <a href={PHONE_HREF}><Icon name="phone" size={18} />{PHONE_LABEL}</a>
+              <a href={`mailto:${EMAIL}`}><Icon name="card" size={18} />{EMAIL}</a>
+              <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer"><Icon name="pin" size={18} />Get directions</a>
             </div>
           </div>
-          <iframe
-            className="map"
-            title="White Cross Dental Henderson map"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            src={MAP_EMBED}
-          />
+          <iframe className="map" title="White Cross Dental Henderson map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={MAP_EMBED} />
         </div>
       </section>
 
-      <section className="section compact-top">
-        <div className="container">
-          <div className="finance-strip">
-            <div>
-              <span className="eyebrow">Payment options</span>
-              <h3>Finance may be available</h3>
-              <p>Call our reception team to discuss current payment and finance options.</p>
-            </div>
-            <a href={PHONE_HREF} className="button button-outline">Ask reception</a>
-          </div>
-        </div>
-      </section>
-
-      <BookingBar title="Book your appointment online, any time." />
+      <BookingBar title="Ready when you are. Book online any time." />
     </>
   );
 }
