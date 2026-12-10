@@ -49,7 +49,7 @@ export default function RootLayout({ children }) {
     url: SITE_URL,
     image: `${SITE_URL}/images/hero.jpg`,
     logo: `${SITE_URL}/images/logo.png`,
-    sameAs: ['https://www.facebook.com/p/White-Cross-Dental-Henderson-100064025121894/'],
+    sameAs: ['https://www.facebook.com/p/White-Cross-Dental-Henderson-100064025121894/', 'https://maps.google.com/?cid=2058802230570027045'],
     telephone: '+64-9-837-2915',
     email: 'reception@dentisthenderson.co.nz',
     address: {
@@ -60,10 +60,15 @@ export default function RootLayout({ children }) {
       postalCode: '0610',
       addressCountry: 'NZ'
     },
-    hasMap: 'https://maps.google.com/maps?q=131%20Lincoln%20Road%2C%20Henderson%2C%20Auckland%2C%200610',
+    hasMap: 'https://maps.google.com/?cid=2058802230570027045',
+    geo: { '@type': 'GeoCoordinates', latitude: -36.8645339, longitude: 174.6300656 },
     areaServed: [
       { '@type': 'Place', name: 'Henderson, Auckland' },
-      { '@type': 'Place', name: 'West Auckland' }
+      { '@type': 'Place', name: 'West Auckland' },
+      { '@type': 'Place', name: 'Te Atatu' },
+      { '@type': 'Place', name: 'New Lynn' },
+      { '@type': 'Place', name: 'Glen Eden' },
+      { '@type': 'Place', name: 'Massey' }
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',

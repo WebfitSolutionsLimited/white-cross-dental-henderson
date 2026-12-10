@@ -2,6 +2,9 @@
 const nextConfig = {
   images: { formats: ['image/avif', 'image/webp'] },
   poweredByHeader: false,
-  reactStrictMode: true
+  reactStrictMode: true,
+  async redirects() {
+    return [{ source: '/index.html', destination: '/', permanent: true }];
+  }
 };
 export default nextConfig;

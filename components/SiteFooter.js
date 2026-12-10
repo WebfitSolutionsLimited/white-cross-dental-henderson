@@ -27,6 +27,7 @@ export default function SiteFooter() {
           <Link href="/our-clinic">Our Clinic</Link>
           <Link href="/emergency-dentist">Emergency Dentist</Link>
           <Link href="/weekend-dentist">Weekend Dentist</Link>
+          <Link href="/dentist-west-auckland">Dentist West Auckland</Link>
           <Link href="/winz-dental-quotes">WINZ Quotes</Link>
           <Link href="/acc-dental-injuries">ACC Injuries</Link>
           <Link href="/contact-us">Contact Us</Link>

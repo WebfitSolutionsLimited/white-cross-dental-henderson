@@ -6,7 +6,7 @@ import TeamGrid from '@/components/TeamGrid';
 import { TEAM, SHOW_PLACEHOLDERS } from '@/lib/site';
 
 export const metadata = pageMeta({
-  title: 'About Our Henderson Dental Clinic',
+  title: 'About Our Henderson Clinic',
   description: 'White Cross Dental Henderson is a seven-day general, emergency and ACC dental clinic at 131 Lincoln Road, Henderson, West Auckland.',
   path: '/about-us'
 });
