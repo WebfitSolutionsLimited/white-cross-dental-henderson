@@ -16,8 +16,8 @@ export default function SiteFooter() {
 
         <div>
           <h3>Dental services</h3>
-          {SERVICES.slice(0, 6).map((s) => (
-            <Link key={s.slug} href={`/dental-services#${s.slug}`}>{s.title}</Link>
+          {SERVICES.slice(0, 8).map((s) => (
+            <Link key={s.slug} href={s.href}>{s.title}</Link>
           ))}
         </div>
 
@@ -26,6 +26,8 @@ export default function SiteFooter() {
           <Link href="/about-us">About Us</Link>
           <Link href="/our-clinic">Our Clinic</Link>
           <Link href="/emergency-dentist">Emergency Dentist</Link>
+          <Link href="/weekend-dentist">Weekend Dentist</Link>
+          <Link href="/winz-dental-quotes">WINZ Quotes</Link>
           <Link href="/acc-dental-injuries">ACC Injuries</Link>
           <Link href="/contact-us">Contact Us</Link>
           <a href="https://www.nzda.org.nz/" target="_blank" rel="noopener noreferrer">NZDA</a>

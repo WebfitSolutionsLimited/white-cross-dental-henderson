@@ -21,7 +21,7 @@ export default function OurClinicPage() {
   return (
     <>
       <PageHero
-        title="Our Clinic"
+        title="Our Dental Clinic in Henderson"
         eyebrow="131 Lincoln Road, Henderson"
         intro="A modern, comfortable seven-day dental clinic in the heart of Henderson."
       >

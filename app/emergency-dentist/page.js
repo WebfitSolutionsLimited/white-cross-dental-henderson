@@ -45,7 +45,7 @@ const faqSchema = {
 export default function EmergencyDentistPage() {
   return (
     <>
-      <PageHero title="Emergency Dentist" eyebrow="Henderson, open 7 days" intro="Toothache, a broken or knocked-out tooth, or a dental injury? Call us and we will find the next available appointment.">
+      <PageHero title="Emergency Dentist in Henderson" eyebrow="Henderson, open 7 days" intro="Toothache, a broken or knocked-out tooth, or a dental injury? Call us and we will find the next available appointment.">
         <a className="button button-lg" href="tel:+6498372915">Call (09) 837-2915</a>
         <a className="button button-outline button-lg" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book Online 24/7</a>
       </PageHero>

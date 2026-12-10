@@ -14,7 +14,7 @@ export const metadata = pageMeta({
 export default function AboutPage() {
   return (
     <>
-      <PageHero title="About Us" eyebrow="White Cross Dental Henderson" intro="A seven-day general, emergency and ACC dental clinic on Lincoln Road, Henderson." />
+      <PageHero title="About White Cross Dental Henderson" eyebrow="White Cross Dental Henderson" intro="A seven-day general, emergency and ACC dental clinic on Lincoln Road, Henderson." />
       <section className="section">
         <div className="container about-grid">
           <div>

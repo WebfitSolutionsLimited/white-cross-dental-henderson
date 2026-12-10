@@ -52,7 +52,7 @@ const faqSchema = {
 export default function AccDentalInjuriesPage() {
   return (
     <>
-      <PageHero title="ACC Dental Injuries" eyebrow="ACC registered dentist in Henderson" intro="Treatment for accident-related dental injuries, seven days a week. Under 18s free." />
+      <PageHero title="ACC Dental Injuries in Henderson" eyebrow="ACC registered dentist in Henderson" intro="Treatment for accident-related dental injuries, seven days a week. Under 18s free." />
 
       <section className="section">
         <div className="container about-grid">

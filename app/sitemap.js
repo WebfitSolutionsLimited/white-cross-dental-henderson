@@ -1,3 +1,5 @@
+import { SERVICE_PAGES } from '@/lib/service-pages';
+
 export default function sitemap() {
   const base = 'https://www.dentisthenderson.co.nz';
   return [
@@ -8,5 +10,6 @@ export default function sitemap() {
     { url: `${base}/contact-us`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/acc-dental-injuries`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/emergency-dentist`, changeFrequency: 'monthly', priority: 0.9 },
+    ...SERVICE_PAGES.map((p) => ({ url: `${base}/${p.slug}`, changeFrequency: 'monthly', priority: 0.8 })),
   ];
 }

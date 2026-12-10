@@ -42,7 +42,7 @@ export default function Home() {
         <div className="container hero-grid">
           <div className="hero-copy">
             <span className="pill"><span className="dot" aria-hidden="true" />Open 7 days on Lincoln Road, Henderson</span>
-            <h1>Dental care for you <em>and your whole family</em></h1>
+            <h1>Your Henderson dentist, <em>for the whole family</em></h1>
             <p className="hero-lead">Friendly, personalised dentistry for West Auckland, from routine check-ups to dental emergencies and ACC injuries.</p>
             <div className="hero-actions">
               <a className="button button-lg" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book appointment <Icon name="arrow" size={18} /></a>
@@ -94,7 +94,7 @@ export default function Home() {
           </div>
           <div className="svc-grid">
             {SERVICES.map((s) => (
-              <Link href={`/dental-services#${s.slug}`} className="svc-card" key={s.slug}>
+              <Link href={s.href} className="svc-card" key={s.slug}>
                 <div className="svc-image">
                   <Image src={s.image} alt={`${s.title} at White Cross Dental Henderson`} fill sizes="(max-width:680px) 100vw, (max-width:1180px) 50vw, 25vw" className="cover" />
                 </div>

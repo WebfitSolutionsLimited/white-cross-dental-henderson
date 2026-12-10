@@ -15,7 +15,7 @@ export const metadata = pageMeta({
 export default function ContactPage() {
   return (
     <>
-      <PageHero title="Contact Us" eyebrow="We are here seven days a week" intro="131 Lincoln Road, Henderson. Call, email or book online any time." />
+      <PageHero title="Contact Our Henderson Dental Clinic" eyebrow="We are here seven days a week" intro="131 Lincoln Road, Henderson. Call, email or book online any time." />
       <section className="section">
         <div className="container contact-grid">
           <div className="contact-info">
