@@ -16,7 +16,7 @@ export const metadata = pageMeta({
 const faqs = [
   {
     q: 'Are you open for dental emergencies on weekends?',
-    a: 'Yes. We are open seven days: Monday to Friday 8 am to 7 pm, Saturday 8 am to 5 pm and Sunday 8 am to 4 pm. We are open on public holidays, though times may vary.'
+    a: 'Yes. We are open seven days: Monday to Thursday 8 am to 7 pm, Friday 8 am to 6:30 pm, Saturday 8 am to 5 pm and Sunday 8 am to 4 pm. We are open on public holidays, though times may vary.'
   },
   {
     q: 'Do I need an appointment for an emergency?',

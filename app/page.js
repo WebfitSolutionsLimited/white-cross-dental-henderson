@@ -20,7 +20,7 @@ const tasks = [
 ];
 
 const reasons = [
-  ['clock', 'Open seven days', 'Weekday evenings until 7 pm, plus Saturday and Sunday appointments.'],
+  ['clock', 'Open seven days', 'Weekday evenings until 7 pm (6:30 pm Friday), plus Saturday and Sunday appointments.'],
   ['heart', 'Gentle by design', 'Techniques that minimise discomfort, and IV sedation for nervous patients.'],
   ['card', 'No surprises on cost', 'A clear treatment plan and written estimate before we start.'],
   ['shield', 'ACC and WINZ', 'ACC registered for dental injuries, and Work and Income quotes available.'],

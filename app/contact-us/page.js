@@ -8,7 +8,7 @@ import MinorBookingNotice from '@/components/MinorBookingNotice';
 
 export const metadata = pageMeta({
   title: 'Contact & Opening Hours',
-  description: 'Call (09) 837-2915 or visit 131 Lincoln Road, Henderson. Open 7 days: Mon–Fri 8am–7pm, Sat 8am–5pm, Sun 8am–4pm. Book online anytime.',
+  description: 'Call (09) 837-2915 or visit 131 Lincoln Road, Henderson. Open 7 days: Mon–Thu 8am–7pm, Fri 8am–6:30pm, Sat 8am–5pm, Sun 8am–4pm. Book online anytime.',
   path: '/contact-us'
 });
 
