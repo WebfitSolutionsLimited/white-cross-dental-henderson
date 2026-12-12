@@ -3,6 +3,7 @@ import Image from 'next/image';
 import PageHero from '@/components/PageHero';
 import BookingBar from '@/components/BookingBar';
 import TeamGrid from '@/components/TeamGrid';
+import GoogleReviews from '@/components/GoogleReviews';
 import { TEAM, SHOW_PLACEHOLDERS } from '@/lib/site';
 
 export const metadata = pageMeta({
@@ -58,6 +59,8 @@ export default function AboutPage() {
           </div>
         </section>
       )}
+
+      <GoogleReviews limit={3} />
 
       <BookingBar />
     </>

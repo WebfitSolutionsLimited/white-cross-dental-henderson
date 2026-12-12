@@ -6,6 +6,7 @@ import HoursList from '@/components/HoursList';
 import TeamGrid from '@/components/TeamGrid';
 import ClinicGallery from '@/components/ClinicGallery';
 import Icon from '@/components/Icon';
+import GoogleReviews from '@/components/GoogleReviews';
 import { BOOKING_URL, PHONE_HREF, PHONE_LABEL, EMAIL, MAP_EMBED, DIRECTIONS_URL, SERVICES, PRICES, TEAM, CLINIC_PHOTOS, SHOW_PLACEHOLDERS } from '@/lib/site';
 
 export const metadata = {
@@ -164,6 +165,8 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      <GoogleReviews />
 
       <section className="section" data-reveal>
         <div className="container">

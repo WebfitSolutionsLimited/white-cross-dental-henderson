@@ -539,3 +539,14 @@ h1 em{color:var(--brand)}
 .side-card{margin-top:20px;background:var(--warm);border-radius:var(--radius);padding:24px}
 .side-card h3{margin-bottom:4px}
 .side-card .muted{margin:8px 0 0;font-size:14px}
+
+/* Google reviews */
+.stars{color:#f5a623;letter-spacing:2px;font-size:18px}
+.review-summary{margin:10px 0 0;color:var(--muted);display:flex;align-items:center;gap:8px}
+.review-summary strong{font-size:22px;color:var(--navy)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review-card{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:12px}
+.review-card blockquote{margin:0;color:var(--ink);font-size:15.5px;line-height:1.65;flex:1}
+.review-card figcaption{font-size:13.5px;font-weight:700;color:var(--muted)}
+@media(max-width:1040px){.reviews-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.reviews-grid{grid-template-columns:1fr}}
