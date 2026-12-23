@@ -550,3 +550,9 @@ h1 em{color:var(--brand)}
 .review-card figcaption{font-size:13.5px;font-weight:700;color:var(--muted)}
 @media(max-width:1040px){.reviews-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:680px){.reviews-grid{grid-template-columns:1fr}}
+
+/* Holiday closure banner */
+.holiday-banner{background:#fff4e5;border-bottom:1px solid #f3d9b1;color:#5c3b0a;font-size:14px}
+.holiday-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;min-height:40px;padding:6px 0;text-align:center}
+.holiday-banner a{font-weight:700;color:#8a4b00;text-decoration:underline;text-underline-offset:3px}
+.hours-list>.hours-holiday strong{color:var(--alert)}

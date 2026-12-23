@@ -5,6 +5,8 @@ import ScrollTop from '@/components/ScrollTop';
 import Analytics from '@/components/Analytics';
 import MobileActionBar from '@/components/MobileActionBar';
 import Reveal from '@/components/Reveal';
+import HolidayBanner from '@/components/HolidayBanner';
+import { HOLIDAY_CLOSURES } from '@/lib/site';
 import localFont from 'next/font/local';
 
 // Plus Jakarta Sans (SIL OFL 1.1), self-hosted so builds never depend on Google Fonts.
@@ -85,6 +87,9 @@ export default function RootLayout({ children }) {
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'General Dentistry' } }
       ]
     },
+    specialOpeningHoursSpecification: HOLIDAY_CLOSURES.map((h) => ({
+      '@type': 'OpeningHoursSpecification', validFrom: h.date, validThrough: h.date, opens: '00:00', closes: '00:00'
+    })),
     openingHoursSpecification: [
       { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday'], opens: '08:00', closes: '19:00' },
       { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Friday', opens: '08:00', closes: '18:30' },
@@ -97,6 +102,7 @@ export default function RootLayout({ children }) {
     <html lang="en-NZ" className={font.variable}>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
+        <HolidayBanner />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
