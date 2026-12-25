@@ -45,7 +45,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'Dentist',
+    '@type': ['Dentist', 'EmergencyService'],
     '@id': `${SITE_URL}/#dentist`,
     name: 'White Cross Dental Henderson',
     url: SITE_URL,
@@ -53,6 +53,12 @@ export default function RootLayout({ children }) {
     logo: `${SITE_URL}/images/logo.png`,
     sameAs: ['https://www.facebook.com/p/White-Cross-Dental-Henderson-100064025121894/', 'https://maps.google.com/?cid=2058802230570027045'],
     telephone: '+64-9-837-2915',
+    potentialAction: {
+      '@type': 'ReserveAction',
+      target: { '@type': 'EntryPoint', urlTemplate: 'https://apac.dentalhub.online/soe/new/%20?pid=NZWCH01' },
+      name: 'Book an appointment'
+    },
+    knowsAbout: ['Emergency dentistry', 'ACC dental injuries', 'Wisdom teeth removal', 'Root canal treatment', 'Dentures', 'Dental check-ups'],
     email: 'reception@dentisthenderson.co.nz',
     address: {
       '@type': 'PostalAddress',

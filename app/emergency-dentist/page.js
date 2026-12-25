@@ -9,7 +9,7 @@ const BOOKING_URL = 'https://apac.dentalhub.online/soe/new/%20?pid=NZWCH01';
 
 export const metadata = pageMeta({
   title: 'Emergency Dentist Henderson',
-  description: 'Emergency dentist on Lincoln Road, Henderson, open 7 days. Toothache, broken or knocked-out teeth and dental injuries. Call (09) 837-2915 or book online.',
+  description: 'Emergency dental clinic on Lincoln Road, Henderson, open 7 days for West Auckland. Toothache, broken or knocked-out teeth, dental injuries and ACC. Call (09) 837-2915.',
   path: '/emergency-dentist'
 });
 
@@ -25,6 +25,18 @@ const faqs = [
   {
     q: 'Is my dental injury covered by ACC?',
     a: 'We are an ACC registered clinic. If your dental injury was caused by an accident, ACC may contribute to your treatment. An ACC surcharge of $75 (GST inclusive) applies to patients over 18; patients 18 and under are free.'
+  },
+  {
+    q: 'What should I do if a tooth is knocked out?',
+    a: 'Pick the tooth up by the crown (the white part), not the root. If it is dirty, rinse it briefly in milk. Keep it moist in milk or inside your cheek and call us straight away on (09) 837-2915. The sooner you are seen, the better the chance of saving the tooth.'
+  },
+  {
+    q: 'Do you see children for dental emergencies?',
+    a: 'We see patients aged 18 and under for accidents and dental injuries. ACC treatment is free for patients aged 18 and under.'
+  },
+  {
+    q: 'Which areas do you cover?',
+    a: 'Patients come to our Henderson emergency dental clinic from across West Auckland, including Te Atatu, New Lynn, Glen Eden and Massey.'
   },
   {
     q: 'Where are you located?',
@@ -99,6 +111,17 @@ export default function EmergencyDentistPage() {
             <h2>Injured in an accident?</h2>
           </div>
           <p>Dental injuries caused by an accident may be covered by ACC. See our <Link href="/acc-dental-injuries">ACC dental injuries</Link> page for costs and how a claim works.</p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section-heading">
+            <span className="eyebrow">West Auckland</span>
+            <h2>Emergency dental clinic for West Auckland</h2>
+          </div>
+          <p>Our Henderson emergency dental clinic on Lincoln Road is open seven days, with weekday appointments until 7 pm (6:30 pm on Fridays) and weekend appointments on Saturday and Sunday. Patients come to us from Te Atatu, New Lynn, Glen Eden, Massey and across West Auckland.</p>
+          <p>Common urgent treatments include <Link href="/tooth-extraction">tooth extractions and wisdom teeth removal</Link>, <Link href="/root-canal-treatment">root canal treatment</Link> to save an infected tooth, <Link href="/fillings-and-crowns">repairing broken teeth, fillings and crowns</Link>, and <Link href="/acc-dental-injuries">ACC dental injury treatment</Link>. See our <Link href="/weekend-dentist">weekend hours</Link> or <Link href="/contact-us">find us on Lincoln Road</Link>.</p>
         </div>
       </section>
 
